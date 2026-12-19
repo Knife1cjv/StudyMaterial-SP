@@ -9,6 +9,8 @@ import { useConfigStore } from "./stores/config";
 import { setMediaDefaults } from "./utils/media";
 import App from "./App.vue";
 
+const app = createApp(App);
+
 for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
   app.component(key, component);
 }
@@ -28,5 +30,4 @@ if (staleToken && (!staleUser || staleUser === "null")) {
   localStorage.removeItem("token");
 }
 
-const app = createApp(App);
 app.mount("#app");
