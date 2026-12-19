@@ -64,8 +64,8 @@ onMounted(() => {
           <h1>欢迎来到{{ siteName }}</h1>
           <p>{{ siteDescription }}</p>
           <div style="margin-top: 16px; display: flex; gap: 10px">
-            <el-button type="primary" plain @click="$router.push('/materials')">浏览资料</el-button>
-            <el-button v-if="userStore.isStudent" plain @click="$router.push('/upload')">上传资料</el-button>
+            <el-button class="el-btn-radius" type="primary" plain @click="$router.push('/materials')">浏览资料</el-button>
+            <el-button class="el-btn-radius" v-if="userStore.isStudent" plain @click="$router.push('/upload')">上传资料</el-button>
           </div>
         </div>
         <div class="home-hero-stat">
