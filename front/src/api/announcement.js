@@ -1,9 +1,9 @@
-import request from '../utils/request'
+import request from "../utils/request";
 
 export function getAnnouncements(params) {
-  return request.get('/announcement/list', { params })
+  return request.get("/announcement/list", { params });
 }
 
 export function getAnnouncementDetail(id) {
-  return request.get(`/announcement/detail/${id}`)
+  return request.get(`/announcement/detail/${id}`);
 }

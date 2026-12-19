@@ -1,21 +1,21 @@
-import request from '../utils/request'
+import request from "../utils/request";
 
 export function getCategoryTree() {
-  return request.get('/category/tree')
+  return request.get("/category/tree");
 }
 
 export function getCategoryList() {
-  return request.get('/category/list')
+  return request.get("/category/list");
 }
 
 export function addCategory(data) {
-  return request.post('/category/add', data)
+  return request.post("/category/add", data);
 }
 
 export function updateCategory(id, data) {
-  return request.put(`/category/${id}`, data)
+  return request.put(`/category/${id}`, data);
 }
 
 export function deleteCategory(id) {
-  return request.delete(`/category/${id}`)
+  return request.delete(`/category/${id}`);
 }
