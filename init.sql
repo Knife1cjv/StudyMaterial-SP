@@ -19,7 +19,7 @@ CREATE TABLE `sys_user` (
   `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '用户ID',
   `username` VARCHAR(50) NOT NULL COMMENT '用户名',
   `password` VARCHAR(100) NOT NULL COMMENT '密码',
-  `real_name` VARCHAR(50) DEFAULT NULL COMMENT '真实姓名',
+  `real_name` VARCHAR(50) DEFAULT NULL COMMENT '昵称/展示名',
   `email` VARCHAR(100) DEFAULT NULL COMMENT '邮箱',
   `phone` VARCHAR(20) DEFAULT NULL COMMENT '手机号',
   `avatar` VARCHAR(500) DEFAULT NULL COMMENT '头像',
@@ -364,16 +364,16 @@ CREATE TABLE `audit_statistics` (
 
 -- 用户数据
 INSERT INTO `sys_user` (`username`, `password`, `real_name`, `email`, `phone`, `avatar`, `role`, `status`, `gender`, `school`, `major`, `target_year`, `target_school`, `target_major`, `bio`, `points`, `upload_count`, `download_count`, `create_time`) VALUES
-('admin', 'e10adc3949ba59abbe56e057f20f883e', '系统管理员', 'admin@kaoyan.com', '13800000001', '/uploads/images/avatars/avatar_01.jpg', 2, 1, 1, '北京大学', '计算机科学', 2026, '北京大学', '计算机科学与技术', '平台管理员，负责系统运维和管理。', 0, 0, 0, '2026-01-01 08:00:00'),
-('auditor_zhang', 'e10adc3949ba59abbe56e057f20f883e', '张审核', 'zhang@kaoyan.com', '13800000002', '/uploads/images/avatars/avatar_02.jpg', 1, 1, 2, '清华大学', '教育学', NULL, NULL, NULL, '资深学习资料审核员，严格把关资料质量。', 0, 0, 0, '2026-01-02 08:00:00'),
-('auditor_li', 'e10adc3949ba59abbe56e057f20f883e', '李审核', 'li@kaoyan.com', '13800000003', '/uploads/images/avatars/avatar_03.jpg', 1, 1, 1, '复旦大学', '中文系', NULL, NULL, NULL, '审核员，专注资料内容的准确性和实用性评估。', 0, 0, 0, '2026-01-02 09:00:00'),
-('student_wang', 'e10adc3949ba59abbe56e057f20f883e', '王小明', 'wang@kaoyan.com', '13800000004', '/uploads/images/avatars/avatar_04.jpg', 0, 1, 1, '浙江大学', '软件工程', 2026, '北京大学', '软件工程', '2026学年，系统复习软件工程专业课程。', 500, 3, 5, '2026-01-03 10:00:00'),
-('student_liu', 'e10adc3949ba59abbe56e057f20f883e', '刘小红', 'liu@kaoyan.com', '13800000005', '/uploads/images/avatars/avatar_05.jpg', 0, 1, 2, '武汉大学', '法学', 2026, '中国人民大学', '法学', '法学专业，希望升入理想院校。', 300, 2, 8, '2026-01-04 10:00:00'),
-('student_chen', 'e10adc3949ba59abbe56e057f20f883e', '陈小华', 'chen@kaoyan.com', '13800000006', '/uploads/images/avatars/avatar_06.jpg', 0, 1, 1, '南京大学', '数学', 2026, '中国科学院', '应用数学', '数学专业学习中，刷题是王道。', 200, 1, 12, '2026-01-05 10:00:00'),
-('student_zhao', 'e10adc3949ba59abbe56e057f20f883e', '赵小芳', 'zhao@kaoyan.com', '13800000007', '/uploads/images/avatars/avatar_07.jpg', 0, 1, 2, '华中科技大学', '英语', 2026, '北京外国语大学', '英语语言文学', '英语专业跨考，加油！', 150, 1, 6, '2026-01-06 10:00:00'),
-('student_sun', 'e10adc3949ba59abbe56e057f20f883e', '孙小强', 'sun@kaoyan.com', '13800000008', '/uploads/images/avatars/avatar_08.jpg', 0, 1, 1, '哈尔滨工业大学', '机械工程', 2027, '上海交通大学', '机械工程', '2027学年，提前规划学习。', 100, 2, 3, '2026-01-07 10:00:00'),
-('student_zhou', 'e10adc3949ba59abbe56e057f20f883e', '周小文', 'zhou@kaoyan.com', '13800000009', '/uploads/images/avatars/avatar_09.jpg', 0, 1, 2, '四川大学', '经济学', 2026, '西南财经大学', '金融学', '经济学专业，主攻金融方向。', 80, 1, 4, '2026-01-08 10:00:00'),
-('student_wu', 'e10adc3949ba59abbe56e057f20f883e', '吴小军', 'wu@kaoyan.com', '13800000010', '/uploads/images/avatars/avatar_10.jpg', 0, 1, 1, '中山大学', '历史学', 2026, '北京大学', '历史学', '历史学爱好者，热爱人文。', 120, 1, 7, '2026-01-09 10:00:00');
+('admin', 'e10adc3949ba59abbe56e057f20f883e', '平台大管家', 'admin@kaoyan.com', '13800000001', '/uploads/images/avatars/avatar_01.jpg', 2, 1, 1, '北京大学', '计算机科学', 2026, '北京大学', '计算机科学与技术', '平台管理员，负责系统运维和管理。', 0, 0, 0, '2026-01-01 08:00:00'),
+('auditor_zhang', 'e10adc3949ba59abbe56e057f20f883e', '审稿老大哥', 'zhang@kaoyan.com', '13800000002', '/uploads/images/avatars/avatar_02.jpg', 1, 1, 2, '清华大学', '教育学', NULL, NULL, NULL, '资深学习资料审核员，严格把关资料质量。', 0, 0, 0, '2026-01-02 08:00:00'),
+('auditor_li', 'e10adc3949ba59abbe56e057f20f883e', '挑刺小李', 'li@kaoyan.com', '13800000003', '/uploads/images/avatars/avatar_03.jpg', 1, 1, 1, '复旦大学', '中文系', NULL, NULL, NULL, '审核员，专注资料内容的准确性和实用性评估。', 0, 0, 0, '2026-01-02 09:00:00'),
+('student_wang', 'e10adc3949ba59abbe56e057f20f883e', '某个学习狂', 'wang@kaoyan.com', '13800000004', '/uploads/images/avatars/avatar_04.jpg', 0, 1, 1, '浙江大学', '软件工程', 2026, '北京大学', '软件工程', '2026学年，系统复习软件工程专业课程。', 500, 3, 5, '2026-01-03 10:00:00'),
+('student_liu', 'e10adc3949ba59abbe56e057f20f883e', '爱分享的小刘', 'liu@kaoyan.com', '13800000005', '/uploads/images/avatars/avatar_05.jpg', 0, 1, 2, '武汉大学', '法学', 2026, '中国人民大学', '法学', '法学专业，希望升入理想院校。', 300, 2, 8, '2026-01-04 10:00:00'),
+('student_chen', 'e10adc3949ba59abbe56e057f20f883e', '刷题机器阿陈', 'chen@kaoyan.com', '13800000006', '/uploads/images/avatars/avatar_06.jpg', 0, 1, 1, '南京大学', '数学', 2026, '中国科学院', '应用数学', '数学专业学习中，刷题是王道。', 200, 1, 12, '2026-01-05 10:00:00'),
+('student_zhao', 'e10adc3949ba59abbe56e057f20f883e', '背词不秃头', 'zhao@kaoyan.com', '13800000007', '/uploads/images/avatars/avatar_07.jpg', 0, 1, 2, '华中科技大学', '英语', 2026, '北京外国语大学', '英语语言文学', '英语专业跨考，加油！', 150, 1, 6, '2026-01-06 10:00:00'),
+('student_sun', 'e10adc3949ba59abbe56e057f20f883e', '机房常驻选手', 'sun@kaoyan.com', '13800000008', '/uploads/images/avatars/avatar_08.jpg', 0, 1, 1, '哈尔滨工业大学', '机械工程', 2027, '上海交通大学', '机械工程', '2027学年，提前规划学习。', 100, 2, 3, '2026-01-07 10:00:00'),
+('student_zhou', 'e10adc3949ba59abbe56e057f20f883e', '笔记整理控', 'zhou@kaoyan.com', '13800000009', '/uploads/images/avatars/avatar_09.jpg', 0, 1, 2, '四川大学', '经济学', 2026, '西南财经大学', '金融学', '经济学专业，主攻金融方向。', 80, 1, 4, '2026-01-08 10:00:00'),
+('student_wu', 'e10adc3949ba59abbe56e057f20f883e', '资料搬运工小吴', 'wu@kaoyan.com', '13800000010', '/uploads/images/avatars/avatar_10.jpg', 0, 1, 1, '中山大学', '历史学', 2026, '北京大学', '历史学', '历史学爱好者，热爱人文。', 120, 1, 7, '2026-01-09 10:00:00');
 
 -- 资料分类数据
 INSERT INTO `material_category` (`name`, `parent_id`, `icon`, `sort_order`, `status`, `create_time`) VALUES
@@ -522,7 +522,7 @@ INSERT INTO `notification` (`user_id`, `title`, `content`, `type`, `related_id`,
 (4, '资料审核通过', '您上传的资料《2026大学英语一真题及解析》已通过审核，已上架到资料库。', 2, 1, 1, '2026-01-10 10:00:00'),
 (4, '下载成功', '您已成功下载资料《张宇高等数学全套笔记》，消耗80积分。', 3, 3, 1, '2026-01-16 14:00:00'),
 (5, '资料审核通过', '您上传的资料《思想政治核心考点思维导图》已通过审核。', 2, 2, 1, '2026-01-12 11:00:00'),
-(5, '收到新评论', '用户王小明评论了您的资料《思想政治核心考点思维导图》：思维导图整理得很清晰。', 4, 2, 1, '2026-01-16 09:00:00'),
+(5, '收到新评论', '用户某个学习狂评论了您的资料《思想政治核心考点思维导图》：思维导图整理得很清晰。', 4, 2, 1, '2026-01-16 09:00:00'),
 (6, '资料审核通过', '您上传的资料《408计算机学科专业基础真题集》已通过审核。', 2, 4, 0, '2026-01-18 11:00:00'),
 (7, '系统通知', '欢迎使用学习资料分享平台！您已获得500初始积分。', 1, NULL, 1, '2026-01-06 10:00:00'),
 (8, '系统通知', '您的资料《高等数学线性代数专项突破》被举报，请注意资料质量。', 1, 6, 0, '2026-03-05 16:00:00'),
