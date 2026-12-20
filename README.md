@@ -45,6 +45,11 @@ npm run dev
 前端地址：http://localhost:5173　　测试账号：admin / 123456
 
 ## 五、项目结构
+```
+├── backend/    后端源码（Controller / Service / Mapper / Entity / Config）
+├── frontend/   前端源码（api / router / store / views / components）
+├── 数据库/     建表与初始数据脚本
+└── 文档/       需求说明书、设计报告、接口文档等
 
 ## 六、常见问题
 
