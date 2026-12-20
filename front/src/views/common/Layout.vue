@@ -99,7 +99,7 @@ onMounted(() => {
           <template v-if="userStore.isLoggedIn">
             <el-dropdown trigger="click" @command="handleCommand">
               <div class="site-user-trigger">
-                <UserAvatar :avatar="userStore.user?.avatar" :user-id="userStore.user?.id" />
+                <UserAvatar :avatar="userStore.user?.avatar" />
                 <span class="site-username">{{ userStore.username }}</span>
                 <el-tag size="small" effect="plain">{{ roleText }}</el-tag>
               </div>

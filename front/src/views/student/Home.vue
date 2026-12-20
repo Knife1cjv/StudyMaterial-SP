@@ -138,7 +138,7 @@ onMounted(() => {
       <div class="material-grid">
         <div class="material-card" v-for="item in hotMaterials" :key="item.id"
           @click="$router.push('/material/' + item.id)">
-          <MaterialCover :cover-image="item.coverImage" :material-id="item.id" />
+          <MaterialCover :cover-image="item.coverImage" />
           <div class="material-info">
             <div class="material-title">{{ item.title }}</div>
             <div class="material-meta">
@@ -169,7 +169,7 @@ onMounted(() => {
       <div class="material-grid">
         <div class="material-card" v-for="item in latestMaterials" :key="item.id"
           @click="$router.push('/material/' + item.id)">
-          <MaterialCover :cover-image="item.coverImage" :material-id="item.id" />
+          <MaterialCover :cover-image="item.coverImage" />
           <div class="material-info">
             <div class="material-title">{{ item.title }}</div>
             <div class="material-meta">

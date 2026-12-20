@@ -67,7 +67,7 @@ onMounted(async () => {
     <!-- 资料列表 -->
     <div class="material-grid">
       <div class="material-card" v-for="item in list" :key="item.id" @click="$router.push('/material/' + item.id)">
-        <MaterialCover :cover-image="item.coverImage" :material-id="item.id" />
+        <MaterialCover :cover-image="item.coverImage" />
         <div class="material-info">
           <div class="material-title">{{ item.title }}</div>
           <div class="material-meta">

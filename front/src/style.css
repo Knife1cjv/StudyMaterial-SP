@@ -896,3 +896,52 @@ code {
     border-right-color: var(--border);
   }
 }
+
+/* 后端图片及默认图片均不可用时的中性占位，不依赖任何前端静态图片 */
+.media-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7f8fa3;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  background: linear-gradient(135deg, #edf2f8 0%, #dce5f0 100%);
+  user-select: none;
+}
+
+.avatar-placeholder {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+  border-radius: 50%;
+  vertical-align: middle;
+  background: linear-gradient(145deg, #e5edf5 0%, #cddae8 100%);
+  box-shadow: inset 0 0 0 1px rgba(79, 124, 172, 0.08);
+}
+
+.avatar-placeholder::before {
+  content: "";
+  position: absolute;
+  top: 20%;
+  left: 34%;
+  width: 32%;
+  height: 32%;
+  border-radius: 50%;
+  background: rgba(109, 128, 152, 0.46);
+}
+
+.avatar-placeholder::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  bottom: -12%;
+  width: 64%;
+  height: 44%;
+  border-radius: 50% 50% 0 0;
+  background: rgba(109, 128, 152, 0.46);
+}

@@ -119,7 +119,7 @@ onMounted(() => configStore.loadPublicConfig())
         <div class="admin-topbar-actions">
           <el-dropdown trigger="click" @command="handleCommand">
             <div class="site-user-trigger">
-              <UserAvatar :avatar="userStore.user?.avatar" :user-id="userStore.user?.id" />
+              <UserAvatar :avatar="userStore.user?.avatar" />
               <span class="site-username">{{ userStore.username }}</span>
               <el-tag size="small" type="warning" effect="plain">{{ roleLabel }}</el-tag>
             </div>

@@ -36,7 +36,7 @@ onMounted(() => {
       <div class="material-grid">
         <div class="material-card" v-for="item in list" :key="item.id"
           @click="$router.push('/material/' + item.materialId)">
-          <MaterialCover :cover-image="item.material?.coverImage" :material-id="item.material?.id" />
+          <MaterialCover :cover-image="item.material?.coverImage" />
           <div class="material-info">
             <div class="material-title">{{ item.material?.title || '资料已删除' }}</div>
             <div class="material-meta">

@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import { uploadImage } from '../api/file'
 import { resolveMediaUrl } from '../utils/media'
@@ -15,7 +15,15 @@ const props = defineProps({
 const emit = defineEmits(['update:modelValue'])
 
 const loading = ref(false)
-const displayUrl = computed(() => resolveMediaUrl(props.modelValue, 'cover'))
+const previewFailed = ref(false)
+const displayUrl = computed(() => resolveMediaUrl(props.modelValue, 'image'))
+
+watch(
+  () => props.modelValue,
+  () => {
+    previewFailed.value = false
+  }
+)
 
 async function handleUpload({ file }) {
   loading.value = true
@@ -37,13 +45,17 @@ async function handleUpload({ file }) {
 function clear() {
   emit('update:modelValue', '')
 }
+
+function onPreviewError() {
+  previewFailed.value = true
+}
 </script>
 
 <template>
   <div class="image-upload" :class="{ 'image-upload--avatar': avatar }">
     <el-upload :show-file-list="false" accept="image/*" :http-request="handleUpload" :disabled="loading">
-      <div v-if="modelValue" class="preview-wrap" :class="{ 'preview-wrap--avatar': avatar }">
-        <img :src="displayUrl" class="preview-img" alt="" />
+      <div v-if="displayUrl && !previewFailed" class="preview-wrap" :class="{ 'preview-wrap--avatar': avatar }">
+        <img :src="displayUrl" class="preview-img" alt="" @error="onPreviewError" />
         <div class="preview-mask">{{ avatar ? '更换头像' : '点击更换' }}</div>
       </div>
       <el-button v-else type="primary" plain :loading="loading">{{ buttonText }}</el-button>

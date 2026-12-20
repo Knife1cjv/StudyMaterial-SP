@@ -1,142 +1,86 @@
-let runtimeDefaults = {
+import { reactive } from "vue";
+
+const UPLOAD_IMAGE_PREFIX = "/uploads/images/";
+const DEFAULT_COVER_PATH = "/uploads/images/covers/default.jpg";
+const DEFAULT_AVATAR_PATH = "/uploads/images/avatars/default.jpg";
+
+const runtimeDefaults = reactive({
   default_avatar: "",
   default_cover: "",
-};
-
-const bundledCovers = import.meta.glob("../assets/images/covers/cover_*.jpg", {
-  eager: true,
-  import: "default",
 });
 
-const bundledAvatars = import.meta.glob(
-  "../assets/images/avatars/avatar_*.jpg",
-  {
-    eager: true,
-    import: "default",
-  },
-);
+function configValue(value) {
+  return typeof value === "string" ? value.trim() : "";
+}
 
 export function setMediaDefaults(config) {
   if (!config) return;
-  runtimeDefaults = {
-    default_avatar: config.default_avatar || "",
-    default_cover: config.default_cover || "",
-  };
+  runtimeDefaults.default_avatar = configValue(config.default_avatar);
+  runtimeDefaults.default_cover = configValue(config.default_cover);
 }
 
-function normalizeStoredPath(path) {
-  if (!path || typeof path !== "string") return path;
-  let p = path.trim();
-  if (p.endsWith(".png")) {
-    p = p.replace(/\.png$/i, ".jpg");
+/**
+ * 将后端 upload 图片目录下存储的路径转换为前端可访问地址。
+ * 只接受 `/uploads/images/...`，不接受外链、本地资源或其它上传目录。
+ */
+export function backendMediaUrl(path) {
+  if (!path || typeof path !== "string") return "";
+  const p = path.trim();
+  if (!p.startsWith(UPLOAD_IMAGE_PREFIX)) return "";
+
+  const relativePath = p.slice(UPLOAD_IMAGE_PREFIX.length);
+  if (
+    !relativePath ||
+    relativePath.includes("\\") ||
+    relativePath.split("/").some((part) => !part || part === "." || part === "..")
+  ) {
+    return "";
   }
-  return p;
+  return "/api" + p;
 }
 
-function toApiUploadUrl(path) {
-  if (!path) return "";
-  if (path.startsWith("http://") || path.startsWith("https://")) return path;
-  if (path.startsWith("/uploads/") || path.startsWith("/")) {
-    return "/api" + path;
-  }
-  return "/api/uploads/" + path.replace(/^\/+/, "");
-}
-
-function findBundledByFileName(modules, fileName) {
-  if (!fileName) return "";
-  const entry = Object.entries(modules).find(([key]) =>
-    key.replace(/\\/g, "/").includes("/" + fileName),
-  );
-  return entry ? entry[1] : "";
-}
-
-/** 与 init.sql 中 cover_01~cover_24 对应的本地打包封面（API 不可用时兜底） */
-export function resolveLocalCoverUrl(coverImage, materialId) {
-  const path = normalizeStoredPath(coverImage);
-  let fileName = "";
-  const fromPath = path && path.match(/cover_(\d+)\.jpg/i);
-  if (fromPath) {
-    fileName = `cover_${fromPath[1].padStart(2, "0")}.jpg`;
-  } else if (materialId != null) {
-    const id = Number(materialId);
-    if (id >= 1 && id <= 24) {
-      fileName = `cover_${String(id).padStart(2, "0")}.jpg`;
-    }
-  }
-  const hit = findBundledByFileName(bundledCovers, fileName);
-  if (hit) return hit;
-  const fallbackPath = normalizeStoredPath(runtimeDefaults.default_cover);
-  const fallbackName =
-    fallbackPath && fallbackPath.match(/([^/]+\.jpg)$/i)?.[1];
+export function resolveDefaultCoverUrl() {
   return (
-    findBundledByFileName(bundledCovers, fallbackName) ||
-    findBundledByFileName(bundledCovers, "cover_01.jpg")
+    backendMediaUrl(runtimeDefaults.default_cover) ||
+    backendMediaUrl(DEFAULT_COVER_PATH)
   );
 }
 
-const bundledDefaultAvatar =
-  findBundledByFileName(bundledAvatars, "avatar_01.jpg") ||
-  Object.values(bundledAvatars)[0] ||
-  "";
-
-export function resolveLocalAvatarUrl(avatarPath) {
-  return resolveUserAvatarUrl(avatarPath, null);
+export function resolveDefaultAvatarUrl() {
+  return (
+    backendMediaUrl(runtimeDefaults.default_avatar) ||
+    backendMediaUrl(DEFAULT_AVATAR_PATH)
+  );
 }
 
-/** 头像展示一律走 assets，与 init.sql 中 avatar_01~10 或默认图对应 */
-export function resolveUserAvatarUrl(avatarPath, userId) {
-  const path = normalizeStoredPath(avatarPath);
-  if (path) {
-    const fromPath = path.match(/avatar_(\d+)\.jpg/i);
-    if (fromPath) {
-      const hit = findBundledByFileName(
-        bundledAvatars,
-        `avatar_${fromPath[1].padStart(2, "0")}.jpg`,
-      );
-      if (hit) return hit;
-    }
-  }
-  if (userId != null) {
-    const id = Number(userId);
-    if (id >= 1 && id <= 10) {
-      const hit = findBundledByFileName(
-        bundledAvatars,
-        `avatar_${String(id).padStart(2, "0")}.jpg`,
-      );
-      if (hit) return hit;
-    }
-  }
-  return bundledDefaultAvatar;
+/** 资料封面只使用后端图片，空值或非法路径回退到后端默认封面。 */
+export function resolveMaterialCoverUrl(coverImage) {
+  return backendMediaUrl(coverImage) || resolveDefaultCoverUrl();
 }
 
-export function isSeedCoverPath(coverImage) {
-  const path = normalizeStoredPath(coverImage);
-  return !!(path && /\/covers\/cover_\d+\.jpg$/i.test(path));
+/** 用户头像只使用后端图片，空值或非法路径回退到后端默认头像。 */
+export function resolveUserAvatarUrl(avatarPath) {
+  return backendMediaUrl(avatarPath) || resolveDefaultAvatarUrl();
 }
 
-/** 资料列表/详情封面：种子数据走打包图，用户上传走 /api/uploads */
-export function resolveMaterialCoverUrl(coverImage, materialId) {
-  if (isSeedCoverPath(coverImage)) {
-    return resolveLocalCoverUrl(coverImage, materialId);
-  }
-  return resolveMediaUrl(coverImage, "cover");
+/** 普通上传文件仍走后端 uploads；图片不能使用这个分支。 */
+function resolveUploadFileUrl(path) {
+  if (!path || typeof path !== "string") return "";
+  const p = path.trim();
+  if (/^https?:\/\//i.test(p)) return p;
+  if (p.startsWith("/api/uploads/")) return p;
+  if (p.startsWith("/uploads/")) return "/api" + p;
+  if (p.startsWith("uploads/")) return "/api/" + p;
+  return "";
 }
 
+/**
+ * @param {string} path
+ * @param {"cover"|"avatar"|"image"|"file"} type
+ */
 export function resolveMediaUrl(path, type = "cover") {
-  path = normalizeStoredPath(path);
-  if (type === "file") {
-    if (!path) return "";
-    return toApiUploadUrl(path);
-  }
-  if (type === "avatar") {
-    return resolveUserAvatarUrl(path);
-  }
-  const fallback = runtimeDefaults.default_cover;
-  if (!path || path.startsWith("http://") || path.startsWith("https://")) {
-    path = normalizeStoredPath(fallback);
-  }
-  if (!path) {
-    return resolveLocalCoverUrl("", null);
-  }
-  return toApiUploadUrl(path);
+  if (type === "file") return resolveUploadFileUrl(path);
+  if (type === "avatar") return resolveUserAvatarUrl(path);
+  if (type === "image") return backendMediaUrl(path);
+  return resolveMaterialCoverUrl(path);
 }

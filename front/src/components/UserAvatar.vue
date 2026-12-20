@@ -1,35 +1,41 @@
 <script setup>
 import { ref, computed, watch } from 'vue'
-import { resolveUserAvatarUrl } from '../utils/media'
+import { resolveDefaultAvatarUrl, resolveUserAvatarUrl } from '../utils/media'
 
 const props = defineProps({
   avatar: { type: String, default: '' },
-  userId: { type: [Number, String], default: null },
   imgClass: { type: String, default: 'user-avatar' },
   imgStyle: { type: [String, Object], default: '' }
 })
 
-const forceDefault = ref(false)
+const useDefault = ref(false)
+const unavailable = ref(false)
+const defaultSrc = computed(() => resolveDefaultAvatarUrl())
 
 watch(
-  () => [props.avatar, props.userId],
+  () => [props.avatar, defaultSrc.value],
   () => {
-    forceDefault.value = false
+    useDefault.value = false
+    unavailable.value = false
   }
 )
 
 const src = computed(() => {
-  if (forceDefault.value) {
-    return resolveUserAvatarUrl('', null)
-  }
-  return resolveUserAvatarUrl(props.avatar, props.userId)
+  if (unavailable.value) return ''
+  return useDefault.value ? defaultSrc.value : resolveUserAvatarUrl(props.avatar)
 })
 
 function onError() {
-  forceDefault.value = true
+  if (!defaultSrc.value || src.value === defaultSrc.value) {
+    unavailable.value = true
+    return
+  }
+  useDefault.value = true
 }
 </script>
 
 <template>
-  <img :src="src" :class="imgClass" :style="imgStyle" alt="" @error="onError" />
+  <img v-if="src" :src="src" :class="imgClass" :style="imgStyle" alt="" @error="onError" />
+  <span v-else :class="[imgClass, 'avatar-placeholder']" :style="imgStyle" role="img"
+    aria-label="头像暂不可用"></span>
 </template>

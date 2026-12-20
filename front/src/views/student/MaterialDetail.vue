@@ -159,8 +159,7 @@ onMounted(() => loadData())
     <div class="content-card material-detail-hero">
       <div class="material-detail-layout">
         <div class="material-detail-cover-wrap">
-          <MaterialCover :cover-image="material.coverImage" :material-id="material.id"
-            img-class="material-detail-cover" />
+          <MaterialCover :cover-image="material.coverImage" img-class="material-detail-cover" />
         </div>
         <div class="material-detail-main">
           <h1 class="material-detail-title">{{ material.title }}</h1>
@@ -251,7 +250,7 @@ onMounted(() => loadData())
       <!-- 评论列表 -->
       <div v-for="item in comments.records" :key="item.id" style="padding: 16px 0; border-bottom: 1px solid #f0f0f0">
         <div style="display: flex; gap: 12px">
-          <UserAvatar :avatar="item.user?.avatar" :user-id="item.user?.id" img-class=""
+          <UserAvatar :avatar="item.user?.avatar" img-class=""
             :img-style="{ width: '40px', height: '40px', borderRadius: '50%', objectFit: 'cover' }" />
           <div style="flex: 1">
             <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap">
