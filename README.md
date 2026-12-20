@@ -8,8 +8,41 @@
 - 前端：Vue 3、Vite、Element Plus、Vue Router、Pinia、Axios、ECharts
 
 ## 三、环境要求
+| 软件 | 版本 |
+| --- | --- |
+| JDK | 17 及以上 |
+| Node.js | 18 及以上 |
+| MySQL | 8.x |
+| Maven | 3.8 及以上 |
 
 ## 四、快速开始
+### 1. 初始化数据库
+
+```sql
+-- 创建数据库并执行脚本
+CREATE DATABASE xxx_db DEFAULT CHARSET utf8mb4;
+-- 然后执行 数据库/WebDev_第X组_数据库.sql
+```
+
+### 2. 启动后端
+
+```bash
+# 修改 application.yml 中的数据库地址、账号、密码
+cd backend
+mvn spring-boot:run
+```
+
+后端地址：http://localhost:8080　　接口文档：http://localhost:8080/doc.html
+
+### 3. 启动前端
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+前端地址：http://localhost:5173　　测试账号：admin / 123456
 
 ## 五、项目结构
 
