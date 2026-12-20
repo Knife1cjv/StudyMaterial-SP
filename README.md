@@ -1,5 +1,17 @@
-# Vue 3 + Vite+Spring Boot
+# 基于 Spring Boot + Vue 的 学习资料分享 管理系统
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+## 一、项目简介
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+## 二、技术栈
+
+## 三、环境要求
+
+## 四、快速开始
+
+## 五、项目结构
+
+## 六、常见问题
+
+
+
+
