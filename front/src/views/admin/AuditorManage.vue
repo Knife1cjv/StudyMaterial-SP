@@ -38,7 +38,7 @@ onMounted(() => loadData())
       <el-table :data="list" stripe>
         <el-table-column prop="id" label="ID" width="60" />
         <el-table-column prop="username" label="用户名" width="120" />
-        <el-table-column prop="realName" label="姓名" width="100" />
+        <el-table-column prop="realName" label="昵称" width="100" />
         <el-table-column prop="email" label="邮箱" width="180" />
         <el-table-column prop="school" label="院校" width="120" />
         <el-table-column label="状态" width="80">

@@ -1,5 +1,5 @@
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted } from 'vue'
 import { useUserStore } from '../../stores/user'
 import GuestLoginPrompt from '../../components/GuestLoginPrompt.vue'
 
@@ -8,7 +8,7 @@ import ImageUpload from '../../components/ImageUpload.vue'
 import { addFeedback } from '../../api/feedback'
 
 const userStore = useUserStore()
-const user = ref(userStore.user)
+const user = computed(() => userStore.user)
 const formRef = ref(null)
 const form = reactive({
   realName: '', email: '', phone: '', avatar: '', gender: 0, school: '', major: '',
@@ -17,15 +17,17 @@ const form = reactive({
 const pwdForm = reactive({ oldPassword: '', newPassword: '' })
 const feedbackForm = reactive({ title: '', type: 2, content: '' })
 
-onMounted(() => {
-  if (user.value) Object.assign(form, user.value)
+onMounted(async () => {
+  if (userStore.isLoggedIn) {
+    await userStore.fetchUserInfo()
+  }
+  Object.assign(form, userStore.user || {})
 })
 
 async function handleSave() {
   const res = await userStore.doUpdateProfile(form)
   if (res.code === 200) {
     ElMessage.success('保存成功')
-    user.value = userStore.user
   } else {
     ElMessage.error(res.message)
   }
@@ -94,7 +96,7 @@ async function handleFeedback() {
       <div class="content-card" style="flex: 1">
         <div class="card-header"><span class="card-title">编辑资料</span></div>
         <el-form ref="formRef" :model="form" label-width="100px" size="large">
-          <el-form-item label="真实姓名"><el-input v-model="form.realName" /></el-form-item>
+          <el-form-item label="昵称"><el-input v-model="form.realName" /></el-form-item>
           <el-form-item label="邮箱"><el-input v-model="form.email" /></el-form-item>
           <el-form-item label="手机号"><el-input v-model="form.phone" /></el-form-item>
           <el-form-item label="性别">

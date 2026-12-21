@@ -34,7 +34,7 @@ const rules = {
   username: [{ required: true, message: '请输入用户名', trigger: 'blur' }],
   password: [{ required: true, message: '请输入密码', trigger: 'blur' }, { min: 6, message: '密码至少6位', trigger: 'blur' }],
   confirmPassword: [{ required: true, message: '请确认密码', trigger: 'blur' }, { validator: validateConfirmPassword, trigger: 'blur' }],
-  realName: [{ required: true, message: '请输入真实姓名', trigger: 'blur' }],
+  realName: [{ required: true, message: '请输入昵称', trigger: 'blur' }],
   email: [{ required: true, message: '请输入邮箱', trigger: 'blur' }, { type: 'email', message: '请输入正确的邮箱', trigger: 'blur' }]
 }
 
@@ -95,7 +95,7 @@ onMounted(() => configStore.loadPublicConfig())
             show-password />
         </el-form-item>
         <el-form-item prop="realName">
-          <el-input v-model="form.realName" placeholder="请输入真实姓名" prefix-icon="UserFilled" />
+          <el-input v-model="form.realName" placeholder="请输入昵称" prefix-icon="UserFilled" />
         </el-form-item>
         <el-form-item prop="email">
           <el-input v-model="form.email" placeholder="请输入邮箱" prefix-icon="Message" />

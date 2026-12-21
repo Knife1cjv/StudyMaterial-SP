@@ -4,11 +4,9 @@ const PUBLIC_PREFIXES = [
   "/auth/register",
   "/config/public",
   "/material/list",
-  "/material/detail/",
   "/material/hot",
   "/material/latest",
   "/material/comments/",
-  "/material/download/",
   "/category/",
   "/subject/",
   "/platform/",
@@ -19,7 +17,6 @@ export function isPublicApi(url, method = "get") {
   if (!url) return false;
   const path = url.split("?")[0];
   const m = (method || "get").toLowerCase();
-  if (m === "post" && path.includes("/material/download/")) return true;
   if (m !== "get") return false;
   return PUBLIC_PREFIXES.some((prefix) => path.startsWith(prefix));
 }

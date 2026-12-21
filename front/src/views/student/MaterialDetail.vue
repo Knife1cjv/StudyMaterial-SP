@@ -44,13 +44,26 @@ async function loadData() {
 async function handleDownload() {
   const res = await downloadMaterial(material.value.id)
   if (res.code === 200) {
+    const cost = res.data?.pointsCost || 0
+    const remain = res.data?.remainingPoints
     if (res.data?.fileUrl) {
       downloadInfo.fileUrl = formatMaterialDownloadDisplay(res.data.fileUrl)
       downloadInfo.fileName = res.data.fileName || ''
       showDownloadDialog.value = true
-      ElMessage.success(material.value.price > 0 ? '已扣积分，请查看下载链接' : '请查看下载链接')
+    }
+    if (userStore.isLoggedIn) {
+      try {
+        await userStore.fetchUserInfo()
+      } catch {
+        // 积分刷新失败不影响下载结果展示
+      }
+    }
+    if (cost > 0) {
+      ElMessage.success(`已扣 ${cost} 积分${remain != null ? `，当前剩余 ${remain} 积分` : ''}`)
+    } else if (!userStore.isLoggedIn) {
+      ElMessage.success('游客下载不扣积分，请查看下载链接')
     } else {
-      ElMessage.success('操作成功')
+      ElMessage.success('下载成功，请查看下载链接')
     }
     loadData()
   } else {
@@ -74,6 +87,7 @@ async function handleFavorite() {
   const res = await toggleFavorite(material.value.id)
   if (res.code === 200) {
     material.value.isFavorited = res.data
+    material.value.favoriteCount = Math.max(0, (material.value.favoriteCount || 0) + (res.data ? 1 : -1))
     ElMessage.success(res.data ? '收藏成功' : '已取消收藏')
   }
 }
@@ -83,8 +97,8 @@ async function handleLike() {
   const res = await toggleLike(material.value.id)
   if (res.code === 200) {
     material.value.isLiked = res.data
+    material.value.likeCount = Math.max(0, (material.value.likeCount || 0) + (res.data ? 1 : -1))
     ElMessage.success(res.data ? '点赞成功' : '已取消点赞')
-    loadData()
   }
 }
 
@@ -185,6 +199,9 @@ onMounted(() => loadData())
             <span><el-icon>
                 <Star />
               </el-icon> {{ material.likeCount }} 次点赞</span>
+            <span><el-icon>
+                <CollectionTag />
+              </el-icon> {{ material.favoriteCount || 0 }} 次收藏</span>
           </div>
           <div class="material-detail-actions">
             <span v-if="material.price > 0" class="material-detail-price text-soft-warm">{{ material.price }} 积分</span>

@@ -32,7 +32,7 @@ onMounted(() => loadData())
     </div>
     <div class="content-card">
       <el-form :inline="true" :model="query">
-        <el-form-item label="搜索"><el-input v-model="query.keyword" placeholder="用户名/姓名/邮箱" clearable /></el-form-item>
+        <el-form-item label="搜索"><el-input v-model="query.keyword" placeholder="用户名/昵称/邮箱" clearable /></el-form-item>
         <el-form-item label="角色">
           <el-select v-model="query.role" clearable placeholder="全部">
             <el-option label="学生" :value="0" />
@@ -45,7 +45,7 @@ onMounted(() => loadData())
       <el-table :data="list" stripe>
         <el-table-column prop="id" label="ID" width="60" />
         <el-table-column prop="username" label="用户名" width="120" />
-        <el-table-column prop="realName" label="姓名" width="100" />
+        <el-table-column prop="realName" label="昵称" width="100" />
         <el-table-column prop="email" label="邮箱" width="180" />
         <el-table-column label="角色" width="80">
           <template #default="{ row }">
